@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rock Paper Scissors</title>
+  <style>
+    body { background: #f1f2f6; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0; }
+    .choice { font-size: 4em; margin: 20px; cursor: pointer; }
+    .result { font-size: 1.5em; margin: 20px; }
+  </style>
+</head>
+<body>
+  <div>
+    <span class="choice" onclick="play('Rock')">Rock</span>
+    <span class="choice" onclick="play('Paper')">Paper</span>
+    <span class="choice" onclick="play('Scissors')">Scissors</span>
+  </div>
+  <div class="result" id="result">Choose one!</div>
+  <script>
+    function play(user) {
+      const choices = ['Rock', 'Paper', 'Scissors'];
+      const comp = choices[Math.floor(Math.random()*3)];
+      let res = `You: ${user} | Computer: ${comp}<br>`;
+      if(user === comp) res += "It's a tie!";
+      else if((user==='Rock'&&comp==='Scissors')||(user==='Paper'&&comp==='Rock')||(user==='Scissors'&&comp==='Paper')) res += "You Win!";
+      else res += "You Lose!";
+      document.getElementById('result').innerHTML = res;
+    }
+  </script>
+</body>
+</html>
